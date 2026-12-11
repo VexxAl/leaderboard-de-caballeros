@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # --- SERVICIO DE BASE DE DATOS ---
   db:
@@ -11,9 +9,9 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
     ports:
-      # ZONA LEADERBOARD: Puerto Externo 5450 -> Interno 5432
-      # Usa el 5450 para conectarte con DBeaver/PgAdmin desde tu casa.
-      - "5450:5432"
+      # ZONA LEADERBOARD: solo localhost 127.0.0.1:5450 -> 5432 (no expuesto a internet)
+      # Desde tu casa: ssh -N -L 5450:127.0.0.1:5450 root@TU_IP y DBeaver a localhost:5450
+      - "127.0.0.1:5450:5432"
     volumes:
       # Persistencia de datos (para no perder nada si reinicias)
       - postgres_data:/var/lib/postgresql/data
@@ -34,9 +32,9 @@ services:
       db:
         condition: service_healthy
     ports:
-      # ZONA LEADERBOARD: Puerto Externo 8505 -> Interno 8501
-      # Entrarás por http://TU_IP:8505
-      - "8505:8501"
+      # ZONA LEADERBOARD: solo localhost 127.0.0.1:8505 -> 8501 (no expuesto a internet)
+      # Entrás por túnel: ssh -N -L 8505:127.0.0.1:8505 root@TU_IP y http://localhost:8505
+      - "127.0.0.1:8505:8501"
     environment:
       # Forzamos la conexión interna explícitamente para evitar errores
       - DB_HOST=db
